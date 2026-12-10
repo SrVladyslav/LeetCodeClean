@@ -1,6 +1,6 @@
 # !/bin/sh
 
-# Usage: ./push_code.sh "<Your Commit Message Goes HERE :P >"
+# Usage: sh git_push.sh "<Your Commit Message Goes HERE :P >"
 
 set -e 
 
