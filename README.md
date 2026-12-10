@@ -18,7 +18,7 @@ uv run update_readme.py
 
 ```sh
 # The commit message should not be empty
-sh git_push.sh ""
+./git_push.sh ""
 ```
 
 ## Easy
