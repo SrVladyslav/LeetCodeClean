@@ -2,4 +2,6 @@
 [DATA STRUCTURE]:
 
 [APPROACH]:
+
+[TEXT]:
 """
