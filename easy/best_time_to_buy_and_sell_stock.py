@@ -1,9 +1,18 @@
 """
 [DATA STRUCTURE]: Monotonic stack.
 
-[APPROACH]: Sort the array, then use two pointers.
+[APPROACH]: The first approach is an ascendent monotonic stack, since we want
+to get ascending prices so to get more profit. The main approach is to build the stack and calculate
+the profit from the first and las elements of the stack, since all are ordered.
+The other approach is just to try mimic this with variables, but this requires
+to see that this is possible. Remember the idea of monotonick stack in order to use it.
 
-[TEXT]:
+[TEXT]: You are given an array prices where prices[i] is the price of a given stock on the ith day.
+You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock.
+Return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.
+
+Input: prices = [7,1,5,3,6,4]
+Output: 5
 """
 
 
