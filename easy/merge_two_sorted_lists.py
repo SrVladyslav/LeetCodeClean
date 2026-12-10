@@ -52,6 +52,5 @@ assert merge_two_lists(
 assert merge_two_lists(
     list1=to_linked_list([1, 2, 4]), list2=to_linked_list([1, 3, 4])
 ).to_list() == [1, 1, 2, 3, 4, 4]
-print(merge_two_lists(list1=to_linked_list([]), list2=to_linked_list([])))
 assert merge_two_lists(list1=to_linked_list([]), list2=to_linked_list([])) == None
 print("TESTS PASSED!")
