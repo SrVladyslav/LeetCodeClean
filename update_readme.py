@@ -1,7 +1,9 @@
 """Fill the README tables from the solution files in this repo.
 
-Done and Solution follow the files that exist. Data Structure and Approach are
-copied from the tags in each file's docstring; without a tag, the cell is kept.
+Nº counts the problems in the order they are listed, from 1 to n across all the
+tables. Done and Solution follow the files that exist. Data Structure and
+Approach are copied from the tags in each file's docstring; without a tag, the
+cell is kept.
 """
 
 import ast
@@ -12,8 +14,8 @@ ROOT = Path(__file__).resolve().parent
 README = ROOT / "README.md"
 FOLDERS = ("easy", "medium", "hard")
 
-# A problem row: the second cell holds the LeetCode link.
-PROBLEM = re.compile(r"^\|[^|]*\|[^|]*leetcode\.com/problems/([a-z0-9-]+)")
+# A problem row: the third cell holds the LeetCode link.
+PROBLEM = re.compile(r"^\|[^|]*\|[^|]*\|[^|]*leetcode\.com/problems/([a-z0-9-]+)")
 # A "|" that separates cells, as opposed to an escaped one inside a cell.
 SEPARATOR = re.compile(r"(?<!\\)\|")
 # A docstring tag at the start of a line, such as "[APPROACH]:".
@@ -53,16 +55,16 @@ def join_notes(notes, tag, current):
     return "; ".join(n[tag] for n in notes if n.get(tag)) or current
 
 
-def update_row(line, slug, section, paths):
+def update_row(line, slug, section, paths, number):
     """Return the table row, brought up to date with the solution files."""
     row = line.rstrip("\r\n")
-    # An empty string, the five cells, and what follows the last "|".
+    # An empty string, the six cells, and what follows the last "|".
     parts = SEPARATOR.split(row.rstrip())
-    if len(parts) != 7 or parts[-1]:
-        print(f"Warning: row for '{slug}' does not have 5 cells, skipped.")
+    if len(parts) != 8 or parts[-1]:
+        print(f"Warning: row for '{slug}' does not have 6 cells, skipped.")
         return line
     old = [cell.strip() for cell in parts[1:-1]]
-    _, exercise, structure, approach, _ = old
+    _, _, exercise, structure, approach, _ = old
 
     for path in paths:
         if section in FOLDERS and path.parts[0] != section:
@@ -70,6 +72,7 @@ def update_row(line, slug, section, paths):
 
     notes = [read_notes(path) for path in paths]
     new = [
+        str(number),
         DONE if paths else "",
         exercise,
         join_notes(notes, "DATA STRUCTURE", structure),
@@ -89,6 +92,7 @@ def main():
 
     section = None
     listed = set()
+    number = 0
     for index, line in enumerate(lines):
         problem = PROBLEM.match(line)
         if line.startswith("## "):
@@ -96,8 +100,9 @@ def main():
         elif problem:
             slug = problem.group(1)
             listed.add(slug)
+            number += 1
             paths = solutions.get(slug, [])
-            lines[index] = update_row(line, slug, section, paths)
+            lines[index] = update_row(line, slug, section, paths, number)
 
     for slug, paths in solutions.items():
         if slug not in listed:
