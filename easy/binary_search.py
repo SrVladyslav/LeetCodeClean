@@ -39,8 +39,3 @@ def search(nums: list[int], target: int) -> int:
         else:
             end = mid - 1
     return -1  # Not found
-
-
-assert search(nums=[-1, 0, 3, 5, 9, 12], target=9) == 4
-assert search(nums=[-1, 0, 3, 5, 9, 12], target=2) == -1
-print("TESTS PASSED!")

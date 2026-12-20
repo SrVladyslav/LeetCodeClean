@@ -12,3 +12,20 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = "helpers"
 module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Only `helpers` is installed, so put the repo root on the path to import easy/, medium/ and hard/.
+pythonpath = ["."]
+# Lets the same test file name exist in more than one difficulty folder.
+addopts = "--import-mode=importlib"
+
+[tool.ruff.lint]
+# UP047 only offers an unsafe fix (PEP 695 type parameters) for the helpers' TypeVar generics.
+ignore = ["UP047"]

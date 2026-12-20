@@ -10,7 +10,7 @@ Input: root = [4,2,7,1,3,6,9]
 Output: [4,7,2,9,6,3,1]
 """
 
-from helpers.trees import TreeNode, to_tree_node
+from helpers.trees import TreeNode
 
 
 def invert_tree(root: TreeNode | None) -> TreeNode | None:
@@ -30,11 +30,3 @@ def invert_tree(root: TreeNode | None) -> TreeNode | None:
             stack.append(node.right)
 
     return root
-
-
-assert invert_tree(to_tree_node([4, 2, 7, 1, 3, 6, 9])) == to_tree_node(
-    [4, 7, 2, 9, 6, 3, 1]
-)
-assert invert_tree(to_tree_node([2, 1, 3])) == to_tree_node([2, 3, 1])
-assert invert_tree(to_tree_node([])) == to_tree_node([])
-print("TESTS PASSED!")

@@ -14,8 +14,6 @@ Input: list1 = [1,2,4], list2 = [1,3,4]
 Output: [1,1,2,3,4,4]
 """
 
-from helpers.linked_lists import to_linked_list
-
 
 # Definition for singly-linked list.
 class ListNode:
@@ -32,7 +30,6 @@ def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode 
     ptr2 = list2
 
     while ptr1 or ptr2:  # While the lists exist
-
         if not ptr2 or (ptr1 and ptr1.val <= ptr2.val):
             pointer.next = ptr1
             ptr1 = ptr1.next  # Update the current ptr1
@@ -44,13 +41,3 @@ def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode 
         pointer = pointer.next  # Update the current pointer
 
     return tmp_node.next
-
-
-assert merge_two_lists(
-    list1=to_linked_list([]), list2=to_linked_list([1])
-).to_list() == [1]
-assert merge_two_lists(
-    list1=to_linked_list([1, 2, 4]), list2=to_linked_list([1, 3, 4])
-).to_list() == [1, 1, 2, 3, 4, 4]
-assert merge_two_lists(list1=to_linked_list([]), list2=to_linked_list([])) == None
-print("TESTS PASSED!")

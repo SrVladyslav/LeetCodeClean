@@ -42,10 +42,3 @@ def two_sum(nums: list[int], target: int) -> list[int]:
 
     # don't have an actual solution
     return [-1, -1]
-
-
-assert two_sum(nums=[2, 7, 11, 15], target=9) == [0, 1]
-assert two_sum(nums=[3, 2, 4], target=6) == [1, 2]
-assert two_sum(nums=[3, 3], target=6) == [0, 1]
-assert two_sum(nums=[], target=5) == [-1, -1]
-print("TESTS PASSED!")

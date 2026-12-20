@@ -82,7 +82,7 @@ def update_row(line, slug, section, paths, number):
     if new == old:
         return line
     cells = "".join(f" {cell} |" if cell else " |" for cell in new)
-    return f"|{cells}{line[len(row):]}"
+    return f"|{cells}{line[len(row) :]}"
 
 
 def main():

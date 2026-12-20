@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from collections import deque
 from typing import TypeVar
 
@@ -9,8 +10,8 @@ class TreeNode:
     def __init__(
         self,
         val: T = 0,
-        left: "TreeNode" | None = None,
-        right: "TreeNode" | None = None,
+        left: TreeNode | None = None,
+        right: TreeNode | None = None,
     ):
         self.val = val
         self.left = left

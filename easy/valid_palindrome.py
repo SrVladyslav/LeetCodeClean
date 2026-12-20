@@ -36,9 +36,3 @@ def is_palindrome(s: str) -> bool:
         right -= 1
 
     return True
-
-
-assert is_palindrome("A man, a plan, a canal: Panama") == True
-assert is_palindrome(" ") == True
-assert is_palindrome("race a car") == False
-print("TESTS PASSED!")

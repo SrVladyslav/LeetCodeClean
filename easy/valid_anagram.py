@@ -43,9 +43,3 @@ def is_anagram(s: str, t: str) -> bool:
             return False
 
     return True
-
-
-assert is_anagram(s="anagram", t="nagaram") == True
-assert is_anagram(s="rat", t="car") == False
-assert is_anagram(s="a", t="") == False
-print("TESTS PASSED!")

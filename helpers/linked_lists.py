@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from typing import TypeVar
 
 # Generic value
@@ -6,7 +7,7 @@ T = TypeVar("T")
 
 
 class ListNode:
-    def __init__(self, val: T = 0, next: "ListNode[T]" | None = None):
+    def __init__(self, val: T = 0, next: ListNode[T] | None = None):
         self.val = val
         self.next = next
 

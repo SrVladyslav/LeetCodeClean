@@ -1,8 +1,8 @@
 #!/bin/sh
 # ^ "Shebang": tells the OS to run this file with sh (the POSIX shell).
 
-# Usage: ./git_push.sh "commit message"
-# Updates README.md, then stages, commits and pushes everything.
+# Usage: ./scripts/push.sh "commit message"
+# Stages, commits and pushes everything.
 
 # Stop the whole script as soon as any command fails (exits non-zero).
 set -e
@@ -81,7 +81,7 @@ run() {
         fail "$label"
         cat "$log" >&2  # Show what the command printed, to explain the error.
         rm -f "$log"    # Delete the temp file.
-        exit 1          # Stop the script: don't commit/push after a failure.
+        exit 1          # Stop the script: don't push after a failure.
     fi
     rm -f "$log"        # Success: delete the temp file too.
 }
@@ -94,7 +94,7 @@ run() {
 # left (-z = "is empty"), the message was missing, "" or only spaces.
 if [ -z "$(printf '%s' "$1" | tr -d '[:space:]')" ]; then
     fail "The commit message must not be empty."
-    # $0 is the name the script was called with, e.g. ./git_push.sh
+    # $0 is the name the script was called with, e.g. ./scripts/push.sh
     printf 'Usage: %s "commit message"\n' "$0" >&2
     exit 1
 fi
@@ -102,14 +102,14 @@ fi
 # ---------------------------------------------------------------------------
 # Do the work
 # ---------------------------------------------------------------------------
-# dirname "$0" is the folder that contains this script. Moving there means
-# the script works no matter which folder you run it from.
-cd "$(dirname "$0")"
+# Move to the project root (the parent of this script's folder), so that
+# "git add ." covers the whole project wherever you run the script from.
+cd "$(dirname "$0")/.."
 
 run "Updating README.md"  uv run python update_readme.py  # Refresh the tables.
-run "Staging changes"     git add .                       # Stage every change.
-run "Committing: $1"      git commit -m "$1"              # Commit with your message.
-run "Pushing to remote"   git push                        # Upload to GitHub.
+run "Staging changes"     git add .             # Stage every change.
+run "Committing: $1"      git commit -m "$1"    # Commit with your message.
+run "Pushing to remote"   git push              # Upload to GitHub.
 
 # \n prints an empty line first, then a bold green success message.
 printf '\n%s%s🚀 Done!%s\n' "$BOLD" "$GREEN" "$RESET"

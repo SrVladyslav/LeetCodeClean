@@ -48,18 +48,8 @@ def max_profit_2(prices: list[int]) -> int:
     max_profit: int = -float("inf")
 
     for price in prices:
-        if min_price > price:
-            min_price = price
+        min_price = min(min_price, price)
 
         curr_profit = price - min_price
-        if curr_profit > max_profit:
-            max_profit = curr_profit
+        max_profit = max(max_profit, curr_profit)
     return max_profit
-
-
-assert max_profit(prices=[7, 1, 5, 3, 6, 4]) == 5
-assert max_profit(prices=[7, 6, 4, 3, 1]) == 0
-
-assert max_profit_2(prices=[7, 1, 5, 3, 6, 4]) == 5
-assert max_profit_2(prices=[7, 6, 4, 3, 1]) == 0
-print("TESTS PASSED!")
