@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+
+# Track only the Claude skills, nothing else from .claude/
+.claude/*
+!.claude/skills/
